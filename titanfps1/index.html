@@ -902,8 +902,7 @@ window.__TF_ROOTS = [
       }).then(function (txt) {
         if (txt.length < 500) throw new Error("dev too small");
         var d = document.createElement("script");
-        d.textContent = txt + "
-//# sourceURL=devtools.js";
+        d.textContent = txt + "\n//# sourceURL=devtools.js";
         document.body.appendChild(d);
       }).catch(step);
     }

@@ -3,8 +3,8 @@
   if (window.__TF_DEV_LOADED) return;
   window.__TF_DEV_LOADED = true;
 
-  var STORE = 'tf_dev_cfg_v1';
-  var cfg = { inf: false, god: false, killLoop: false, jump: 50, speed: 50 };
+  var STORE = 'tf_dev_cfg_v2';
+  var cfg = { inf: false, god: false, killLoop: false, jump: 20, speed: 50 };
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || '{}');
     for (var k in saved) if (k in cfg) cfg[k] = saved[k];
@@ -12,7 +12,7 @@
 
   function applyVars() {
     window.__TF_INF = cfg.inf ? 1 : 0;
-    window.__TF_JUMP = cfg.jump / 50;
+    window.__TF_JUMP = cfg.jump;
     window.__TF_SPEED = cfg.speed / 50;
     try { localStorage.setItem(STORE, JSON.stringify(cfg)); } catch (e) {}
   }
@@ -48,7 +48,7 @@
     '  <label><input type="checkbox" data-k="inf">无限子弹</label>',
     '  <label><input type="checkbox" data-k="god">无敌（生命/护盾锁定）</label>',
     '  <label><input type="checkbox" data-k="killLoop">1 秒循环秒杀</label>',
-    '  <div class="row">跳跃高度 <b data-v="jump">50</b><input type="range" min="1" max="100" step="1" value="50" data-r="jump"></div>',
+    '  <div class="row">跳跃倍率 <b data-v="jump">20</b>×<input type="range" min="1" max="100" step="1" value="20" data-r="jump"></div>',
     '  <div class="row">移动速度 <b data-v="speed">50</b><input type="range" min="1" max="100" step="1" value="50" data-r="speed"></div>',
     '  <div class="btns">',
     '    <button data-act="collect">一键全收集</button>',

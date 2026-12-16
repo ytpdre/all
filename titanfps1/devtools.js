@@ -63,8 +63,10 @@
   (document.body || document.documentElement).appendChild(box);
 
   // 隔离面板输入，避免触发游戏按键/视角
+  // 注意：必须用冒泡阶段拦截（第三个参数 false）。若用捕获阶段，事件在到达面板内部
+  // 目标之前就被中断，折叠按钮等自身监听器永远不会触发。
   ['keydown', 'keyup', 'keypress', 'pointerdown', 'mousedown', 'mouseup', 'touchstart', 'wheel', 'click'].forEach(function (t) {
-    box.addEventListener(t, function (e) { e.stopPropagation(); }, true);
+    box.addEventListener(t, function (e) { e.stopPropagation(); }, false);
   });
 
   var stat = box.querySelector('#tfdev-stat');

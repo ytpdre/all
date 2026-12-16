@@ -889,14 +889,25 @@ window.__TF_ROOTS = [
     var s = document.createElement("script");
     s.textContent = code + "\n//# sourceURL=game.patched.js";
     document.body.appendChild(s);
-    var d = document.createElement("script");
-    d.src = root + "devtools.js";
-    d.onerror = function () {
-      var e2 = document.createElement("script");
-      e2.src = "./devtools.js";
-      document.body.appendChild(e2);
-    };
-    document.body.appendChild(d);
+    loadDev(root);
+  }
+  function loadDev(root) {
+    var cand = [root + "devtools.js", "./devtools.js"], j = 0;
+    function step() {
+      if (j >= cand.length) return;
+      var url = cand[j++];
+      fetch(url, { cache: "force-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("dev " + r.status);
+        return r.text();
+      }).then(function (txt) {
+        if (txt.length < 500) throw new Error("dev too small");
+        var d = document.createElement("script");
+        d.textContent = txt + "
+//# sourceURL=devtools.js";
+        document.body.appendChild(d);
+      }).catch(step);
+    }
+    step();
   }
   function next() {
     if (i >= roots.length) {
